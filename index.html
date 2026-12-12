@@ -1056,7 +1056,7 @@
                 const result = await res.json();
 
                 if (!res.ok) alert(result.error || 'Gagal mengirim OTP.');
-                else alert('Kode OTP 6 digit telah dikirim ke email Anda!');
+                else alert(result.message);
             } catch (err) {
                 alert('Gagal terhubung ke server. Pastikan node server.js berjalan!');
             } finally {
@@ -1264,7 +1264,7 @@
                 if (!res.ok) alert(result.error || 'Gagal mengirim OTP.');
                 else {
                     document.getElementById('profileOtpWrapper').classList.remove('hidden');
-                    alert('Kode OTP 6 digit telah dikirim ke email ' + currentUser.email + '!');
+                    alert(result.message);
                 }
             } catch (err) {
                 alert('Gagal terhubung ke server.');
