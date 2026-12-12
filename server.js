@@ -65,45 +65,39 @@ app.post('/api/send-otp', async (req, res) => {
             expiresAt: Date.now() + 5 * 60 * 1000
         };
 
-        await transporter.sendMail({
-            from: '"Libur.in Indonesia" <noreply@liburin.com>',
-            to: email,
-            subject: `Kode Verifikasi OTP Libur.in: ${otpCode}`,
-            html: `
-                <div style="font-family: Arial, sans-serif; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px; max-width: 450px;">
-                    <h2 style="color: #2563eb; margin-top: 0;">Kode Verifikasi Libur.in</h2>
-                    <p style="color: #475569; font-size: 14px;">Gunakan kode OTP 6 digit di bawah ini untuk verifikasi akun Anda:</p>
-                    <div style="background: #f1f5f9; padding: 15px; text-align: center; font-size: 28px; font-weight: bold; letter-spacing: 6px; color: #0f172a; border-radius: 8px; margin: 16px 0;">
-                        ${otpCode}
+        // Timeout 3 detik agar tidak menggantung jika SMTP diblokir cloud
+        await Promise.race([
+            transporter.sendMail({
+                from: '"Libur.in Indonesia" <noreply@liburin.com>',
+                to: email,
+                subject: `Kode Verifikasi OTP Libur.in: ${otpCode}`,
+                html: `
+                    <div style="font-family: Arial, sans-serif; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px; max-width: 450px;">
+                        <h2 style="color: #2563eb; margin-top: 0;">Kode Verifikasi Libur.in</h2>
+                        <p style="color: #475569; font-size: 14px;">Gunakan kode OTP 6 digit di bawah ini untuk verifikasi akun Anda:</p>
+                        <div style="background: #f1f5f9; padding: 15px; text-align: center; font-size: 28px; font-weight: bold; letter-spacing: 6px; color: #0f172a; border-radius: 8px; margin: 16px 0;">
+                            ${otpCode}
+                        </div>
+                        <p style="color: #94a3b8; font-size: 12px;">Berlaku selama 5 menit.</p>
                     </div>
-                    <p style="color: #94a3b8; font-size: 12px;">Berlaku selama 5 menit.</p>
-                </div>
-            `
-        });
+                `
+            }),
+            new Promise((_, reject) => setTimeout(() => reject(new Error('SMTP_TIMEOUT')), 3000))
+        ]);
 
         res.json({ message: 'Kode OTP berhasil dikirim ke email!' });
-   } catch (emailErr) {
-  console.log('SMTP diblokir cloud, menampilkan OTP fallback:', otp);
-  res.json({
-    success: true,
-    message: `Mode Demo (SMTP Cloud diblokir): Kode OTP Anda adalah ${otp}`
-  });
-}
+    } catch (emailErr) {
+        console.log('SMTP diblokir cloud, menampilkan OTP fallback:', emailErr.message);
+        const fallbackCode = otpStore[email] ? otpStore[email].code : '';
+        if (fallbackCode) {
+            return res.json({
+                success: true,
+                message: `Mode Demo: Kode OTP Anda adalah ${fallbackCode}`
+            });
+        }
+        res.status(500).json({ error: 'Terjadi kesalahan pada server.' });
+    }
 });
-
-function verifyOtp(email, inputOtp) {
-    const record = otpStore[email];
-    if (!record) return { valid: false, msg: 'Kode OTP belum dikirim atau sudah kadaluarsa. Klik Kirim OTP!' };
-    if (Date.now() > record.expiresAt) {
-        delete otpStore[email];
-        return { valid: false, msg: 'Kode OTP sudah kadaluarsa. Silakan kirim ulang!' };
-    }
-    if (record.code !== String(inputOtp).trim()) {
-        return { valid: false, msg: 'Kode OTP yang Anda masukkan salah!' };
-    }
-    delete otpStore[email];
-    return { valid: true };
-}
 
 // REGISTER USER & ADMIN
 app.post('/api/register', async (req, res) => {
