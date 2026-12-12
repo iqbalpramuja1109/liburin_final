@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libur.in - Sistem Pemesanan Tiket Destinasi Wisata</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="h-full flex flex-col font-sans text-slate-800 antialiased selection:bg-primary-500 selection:text-white">
+
+    <!-- 0. LANDING PAGE SELAMAT DATANG + DAFTAR DESTINASI + TENTANG KAMI -->
+    <div id="landingScreen" class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+        <!-- Banner Hero Atas -->
+        <div class="relative bg-slate-950 text-white overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=1920&q=85" 
+                     alt="Wisata Nusantara" 
+                     class="w-full h-full object-cover object-center opacity-55">
+                <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/70 to-slate-950/80"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/40"></div>
+            </div>
+
+            <!-- Header Atas -->
+            <header class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 py-5 flex items-center justify-between border-b border-white/10">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-primary-600 to-teal-400 flex items-center justify-center text-white shadow-lg shadow-primary-500/30">
+                        <i class="fa-solid fa-compass text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl sm:text-2xl font-black tracking-tight text-white">Libur<span class="text-teal-400">.in</span></span>
+                        <span class="hidden sm:inline-block text-[11px] font-semibold px-2.5 py-0.5 ml-2 bg-white/10 backdrop-blur-md text-teal-300 rounded-full border border-white/15">Indonesia</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <a href="#tentangKamiSection" class="hidden sm:inline-flex items-center px-3.5 py-2.5 text-xs font-bold text-slate-200 hover:text-white hover:bg-white/10 rounded-xl transition-colors">
+                        <i class="fa-solid fa-circle-info mr-1.5 text-teal-300"></i> Tentang Kami
+                    </a>
+                    <button onclick="openAuthFromLanding('login')" class="px-5 py-2.5 bg-gradient-to-r from-primary-600 to-teal-500 hover:opacity-95 text-white font-extrabold rounded-xl shadow-lg shadow-primary-600/30 transition-all text-xs sm:text-sm flex items-center">
+                        <i class="fa-solid fa-ticket mr-2"></i>
+                        <span>Pesan Sekarang</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Konten Hero -->
+            <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 py-12 sm:py-16">
+                <div class="max-w-2xl space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/10 backdrop-blur-md text-teal-300 border border-white/15">
+                        <i class="fa-solid fa-sparkles text-amber-400"></i> Selamat Datang di Portal E-Ticketing Wisata
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-[1.15]">
+                        Wujudkan Perjalananmu dengan <span class="bg-gradient-to-r from-teal-300 via-sky-300 to-primary-400 bg-clip-text text-transparent">Caramu.</span>
+                    </h1>
+
+                    <p class="text-slate-200 text-sm sm:text-base max-w-xl leading-relaxed">
+                        Jelajahi pesona alam, budaya, bahari, dan taman rekreasi terbaik di seluruh penjuru Indonesia. Lihat daftar destinasi wisata di bawah dan pesan tiketmu sekarang.
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/15 max-w-md">
+                        <div>
+                            <span class="text-xl font-black text-teal-400 block">100%</span>
+                            <span class="text-[11px] text-slate-300">E-Ticket Resmi</span>
+                        </div>
+                        <div>
+                            <span class="text-xl font-black text-sky-400 block">QRIS & VA</span>
+                            <span class="text-[11px] text-slate-300">Pembayaran Mudah</span>
+                        </div>
+                        <div>
+                            <span class="text-xl font-black text-amber-400 block">24/7</span>
+                            <span class="text-[11px] text-slate-300">Akses Kapan Saja</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bagian Daftar Destinasi Sebelum Login -->
+        <section class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 space-y-5">
+            <!-- Judul di Kiri + Tombol Login di Pojok Kanan Atas -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Daftar Destinasi Wisata Nusantara</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Pilih destinasi impianmu, lalu masuk akun untuk melanjutkan pemesanan tiket</p>
+                </div>
+                <button onclick="openAuthFromLanding('login')" class="self-start sm:self-auto px-5 py-2.5 bg-slate-900 hover:bg-primary-600 text-white font-bold rounded-xl shadow-sm transition-colors text-xs sm:text-sm flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Login / Masuk Akun</span>
+                </button>
+            </div>
+
+            <!-- Kolom Cari Tepat di Bawah Judul Daftar Destinasi -->
+            <div class="relative w-full">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="text" id="landingSearchInput" oninput="filterLandingDestinations()" placeholder="Cari wisata atau kota..." 
+                    class="w-full pl-11 pr-4 py-3 bg-white border border-slate-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm shadow-sm">
+            </div>
+
+            <!-- Filter Kategori Landing -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button onclick="setLandingCategory('all')" id="lcat-all" class="lcat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-sm bg-primary-600 text-white">
+                    <i class="fa-solid fa-border-all mr-1.5"></i>Semua Wisata
+                </button>
+                <button onclick="setLandingCategory('Alam')" id="lcat-Alam" class="lcat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all">
+                    <i class="fa-solid fa-mountain-sun mr-1.5 text-emerald-500"></i>Wisata Alam
+                </button>
+                <button onclick="setLandingCategory('Budaya')" id="lcat-Budaya" class="lcat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all">
+                    <i class="fa-solid fa-landmark-dome mr-1.5 text-amber-500"></i>Sejarah & Budaya
+                </button>
+                <button onclick="setLandingCategory('Wahana')" id="lcat-Wahana" class="lcat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all">
+                    <i class="fa-solid fa-ferris-wheel mr-1.5 text-indigo-500"></i>Taman Rekreasi
+                </button>
+                <button onclick="setLandingCategory('Bahari')" id="lcat-Bahari" class="lcat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all">
+                    <i class="fa-solid fa-water-ladder mr-1.5 text-cyan-500"></i>Pantai & Bahari
+                </button>
+            </div>
+
+            <div id="landingDestinationGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- Bagian Tentang Kami di Paling Bawah Halaman Awal -->
+        <section id="tentangKamiSection" class="bg-white border-t border-slate-200 mt-10">
+            <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 py-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5">
+                        <div class="rounded-3xl overflow-hidden border border-slate-200 shadow-md bg-slate-100">
+                            <img src="kelompok.jpeg?v=2" alt="Tim Pengembang Libur.in" 
+                                 onerror="this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80'" 
+                                 class="w-full h-64 object-cover">
+                            <div class="bg-slate-900 text-white px-5 py-3">
+                                <span class="text-xs font-bold text-teal-400 block">Tim Pengembang Libur.in Indonesia</span>
+                                <span class="text-[11px] text-slate-400">Program Studi Sistem Informasi • Universitas Negeri Surabaya</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-primary-50 text-primary-700 border border-primary-100">
+                            <i class="fa-solid fa-circle-info mr-1.5"></i> Tentang Kami
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Mengenal Platform Libur.in Indonesia</h2>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            <strong>Libur.in</strong> adalah platform sistem informasi pemesanan tiket destinasi wisata berbasis web yang dirancang untuk mempermudah wisatawan dalam menjelajahi dan memesan tiket masuk objek wisata alam, budaya, taman rekreasi, hingga bahari di Indonesia secara digital tanpa perlu mengantre di loket.
+                        </p>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Dilengkapi dengan sistem verifikasi pembayaran QRIS dan Virtual Account, penerbitan E-Ticket otomatis berbasis QR Code, keamanan autentikasi OTP email, serta layanan Customer Service terintegrasi yang terhubung langsung dengan pengelola wisata.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <button onclick="openAuthFromLanding('register')" class="px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold rounded-xl shadow-sm transition-colors">
+                                Daftar Akun Wisatawan
+                            </button>
+                            <button onclick="openAuthFromLanding('login')" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition-colors">
+                                Masuk untuk Pesan Tiket
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-slate-900 text-slate-400 py-6">
+            <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 flex flex-col sm:flex-row justify-between items-center text-xs">
+                <p>&copy; 2026 Libur.in Indonesia. Seluruh hak cipta dilindungi.</p>
+                <p class="mt-1 sm:mt-0">Portal Pemesanan Tiket Destinasi Wisata Nusantara</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 1. HALAMAN LOGIN, REGISTER (OTP) & LUPA KATA SANDI (OTP) KHUSUS USER -->
+    <div id="authScreen" class="hidden min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-100">
+            <div class="bg-slate-900 px-6 py-3 flex items-center justify-between text-xs">
+                <button onclick="backToLanding()" class="text-slate-300 hover:text-white font-semibold flex items-center transition-colors">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Ke Halaman Utama Libur.in
+                </button>
+            </div>
+
+            <div class="bg-gradient-to-r from-primary-600 to-teal-500 p-7 text-white text-center space-y-2">
+                <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto text-2xl shadow-lg">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+                <h1 class="text-2xl font-extrabold tracking-tight">Libur.in Indonesia</h1>
+                <p id="authSubtitle" class="text-xs text-blue-100">Masuk ke Akun Wisatawan</p>
+            </div>
+
+            <!-- Form 1: Masuk Akun -->
+            <form id="loginForm" onsubmit="handleLogin(event)" class="p-7 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Alamat Email</label>
+                    <div class="relative">
+                        <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="email" id="loginEmail" required placeholder="Masukkan Email" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm">
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="block text-xs font-bold text-slate-700 uppercase">Kata Sandi</label>
+                        <button type="button" onclick="switchAuthTab('forgot')" class="text-xs font-semibold text-primary-600 hover:text-primary-700 hover:underline">
+                            Lupa Kata Sandi?
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="password" id="loginPassword" minlength="8" required placeholder="Masukkan Password (min. 8 karakter)" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-gradient-to-r from-primary-600 to-teal-500 hover:opacity-95 text-white font-bold rounded-xl shadow-lg shadow-primary-500/30 transition-all text-sm">
+                    Masuk Sekarang <i class="fa-solid fa-right-to-bracket ml-1.5"></i>
+                </button>
+
+                <div class="pt-3 border-t border-slate-100 text-center">
+                    <p class="text-xs text-slate-500">
+                        Belum punya akun Libur.in?
+                        <button type="button" onclick="switchAuthTab('register')" class="font-bold text-primary-600 hover:text-primary-700 hover:underline ml-1">
+                            Daftar Baru
+                        </button>
+                    </p>
+                </div>
+            </form>
+
+            <!-- Form 2: Daftar Akun Baru -->
+            <form id="registerForm" onsubmit="handleRegister(event)" class="hidden p-7 space-y-3.5">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                    <h2 class="text-sm font-extrabold text-slate-900">Buat Akun Wisatawan</h2>
+                    <button type="button" onclick="switchAuthTab('login')" class="text-xs font-bold text-slate-500 hover:text-slate-800">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Kembali Masuk
+                    </button>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Lengkap</label>
+                    <input type="text" id="regName" required placeholder="Nama lengkap Anda" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email Aktif</label>
+                    <div class="flex gap-2">
+                        <input type="email" id="regEmail" required placeholder="Masukkan email" class="flex-1 px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm">
+                        <button type="button" id="btnSendRegOtp" onclick="sendUserOtp('register')" class="px-3.5 py-2 bg-slate-900 hover:bg-primary-600 text-white text-xs font-bold rounded-xl shrink-0 transition-colors">
+                            Kirim OTP
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Kode OTP (6 Digit dari Email)</label>
+                    <input type="text" id="regOtp" maxlength="6" required placeholder="Masukkan 6 digit kode OTP" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm font-mono tracking-widest text-center">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nomor Telepon / WA</label>
+                    <input type="tel" id="regPhone" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Kata Sandi</label>
+                    <input type="password" id="regPassword" minlength="8" required placeholder="Minimal 8 karakter" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm">
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-xl shadow transition-all text-sm mt-2">
+                    Verifikasi OTP & Daftar
+                </button>
+            </form>
+
+            <!-- Form 3: Lupa Kata Sandi -->
+            <form id="forgotForm" onsubmit="handleUserResetPassword(event)" class="hidden p-7 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                    <h2 class="text-sm font-extrabold text-slate-900"><i class="fa-solid fa-envelope-open-text text-primary-600 mr-1.5"></i> Reset Kata Sandi</h2>
+                    <button type="button" onclick="switchAuthTab('login')" class="text-xs font-bold text-slate-500 hover:text-slate-800">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+                    </button>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email Akun Terdaftar</label>
+                    <div class="flex gap-2">
+                        <input type="email" id="forgotUserEmail" required placeholder="email@anda.com" class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-primary-500 focus:outline-none">
+                        <button type="button" id="btnSendForgotOtp" onclick="sendUserOtp('reset')" class="px-3.5 py-2.5 bg-slate-900 hover:bg-primary-600 text-white text-xs font-bold rounded-xl shrink-0 transition-colors">
+                            Kirim OTP
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Kode OTP (6 Digit dari Email)</label>
+                    <input type="text" id="forgotUserOtp" maxlength="6" required placeholder="Masukkan 6 digit kode OTP" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono tracking-widest text-center focus:bg-white focus:ring-2 focus:ring-primary-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Kata Sandi Baru</label>
+                    <input type="password" id="forgotUserNewPassword" minlength="8" required placeholder="Minimal 8 karakter" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-primary-500 focus:outline-none">
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-xl shadow transition-all text-sm">
+                    Simpan Kata Sandi Baru
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. APLIKASI UTAMA WISATAWAN (SETELAH LOGIN) -->
+    <div id="mainApp" class="hidden min-h-screen flex flex-col">
+        <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('catalog')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-600 to-teal-400 flex items-center justify-center text-white shadow-md shadow-primary-500/20">
+                        <i class="fa-solid fa-compass text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold bg-gradient-to-r from-primary-600 to-teal-600 bg-clip-text text-transparent">Libur.in</span>
+                        <span class="hidden sm:inline-block text-xs font-semibold px-2 py-0.5 ml-2 bg-primary-50 text-primary-600 rounded-full border border-primary-100">Indonesia</span>
+                    </div>
+                </div>
+
+                <nav class="flex items-center space-x-1.5 sm:space-x-3">
+                    <button onclick="showMyTickets()" class="px-2.5 py-2 text-xs sm:text-sm font-medium text-slate-700 hover:text-primary-600 rounded-lg hover:bg-slate-100 transition-colors relative">
+                        <i class="fa-solid fa-ticket sm:mr-1 text-primary-600"></i>
+                        <span class="hidden md:inline">Tiket Saya</span>
+                        <span id="ticketBadge" class="hidden absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+                    </button>
+
+                    <button onclick="openCustomerServiceModal()" class="px-2.5 py-2 text-xs sm:text-sm font-medium text-slate-700 hover:text-emerald-600 rounded-lg hover:bg-slate-100 transition-colors relative">
+                        <i class="fa-solid fa-headset sm:mr-1 text-emerald-600"></i>
+                        <span class="hidden lg:inline">Customer Service</span>
+                        <span id="userChatUnreadBadge" class="hidden absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">!</span>
+                    </button>
+
+                    <button onclick="openAboutUsModal()" class="px-2.5 py-2 text-xs sm:text-sm font-medium text-slate-700 hover:text-indigo-600 rounded-lg hover:bg-slate-100 transition-colors">
+                        <i class="fa-solid fa-circle-info sm:mr-1 text-indigo-600"></i>
+                        <span class="hidden lg:inline">Tentang Kami</span>
+                    </button>
+
+                    <div class="h-6 w-px bg-slate-200 my-auto"></div>
+                    
+                    <button onclick="openProfileModal()" class="flex items-center space-x-2 pl-1 pr-2 py-1 rounded-full hover:bg-slate-100 transition-colors group">
+                        <div class="w-8 h-8 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center font-bold text-xs border border-primary-200 group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <span id="navUserName" class="hidden md:inline text-sm font-semibold text-slate-700 group-hover:text-primary-600">Profil</span>
+                    </button>
+
+                    <button onclick="handleLogout()" title="Keluar Akun" class="px-3 py-2 text-xs font-bold text-red-600 hover:bg-red-50 rounded-xl border border-red-100 transition-colors">
+                        <i class="fa-solid fa-right-from-bracket sm:mr-1"></i>
+                        <span class="hidden sm:inline">Keluar</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <!-- STEP 1: KATALOG -->
+            <section id="stepCatalog" class="space-y-6">
+                <div class="relative rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-10 overflow-hidden shadow-xl">
+                    <div class="absolute -right-10 -bottom-10 w-64 h-64 rounded-full bg-primary-500/10 blur-3xl"></div>
+                    <div class="relative z-10 max-w-2xl space-y-4">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 backdrop-blur-md text-teal-300 border border-white/10">
+                            <i class="fa-solid fa-sparkles text-amber-400"></i> Platform Pemesanan Tiket Resmi
+                        </span>
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                            Temukan Keindahan Wisata Nusantara
+                        </h1>
+                        <p class="text-slate-300 text-sm sm:text-base">
+                            Pesan tiket masuk tempat wisata, wahana, dan alam secara mudah, aman, tanpa antre.
+                        </p>
+                        <div class="pt-2">
+                            <div class="relative flex-grow">
+                                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="text" id="searchInput" oninput="filterDestinations()" placeholder="Cari tempat wisata, kota, atau wahana..." 
+                                    class="w-full pl-11 pr-4 py-3 bg-white text-slate-900 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500 shadow-md text-sm">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-2">
+                    <button onclick="setCategory('all')" id="cat-all" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm bg-primary-600 text-white">
+                        <i class="fa-solid fa-border-all mr-1.5"></i>Semua Wisata
+                    </button>
+                    <button onclick="setCategory('Alam')" id="cat-Alam" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all">
+                        <i class="fa-solid fa-mountain-sun mr-1.5 text-emerald-500"></i>Wisata Alam
+                    </button>
+                    <button onclick="setCategory('Budaya')" id="cat-Budaya" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all">
+                        <i class="fa-solid fa-landmark-dome mr-1.5 text-amber-500"></i>Sejarah & Budaya
+                    </button>
+                    <button onclick="setCategory('Wahana')" id="cat-Wahana" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all">
+                        <i class="fa-solid fa-ferris-wheel mr-1.5 text-indigo-500"></i>Taman Rekreasi
+                    </button>
+                    <button onclick="setCategory('Bahari')" id="cat-Bahari" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all">
+                        <i class="fa-solid fa-water-ladder mr-1.5 text-cyan-500"></i>Pantai & Bahari
+                    </button>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-bold text-slate-900" id="catalogTitle">Destinasi Populer</h2>
+                        <span class="text-xs font-medium text-slate-500" id="itemCount">Memuat destinasi...</span>
+                    </div>
+                    <div id="destinationGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+            </section>
+
+            <!-- STEP 2: DETAIL -->
+            <section id="stepDetail" class="hidden space-y-6">
+                <button onclick="navigateTo('catalog')" class="inline-flex items-center text-sm font-semibold text-slate-600 hover:text-primary-600 transition-colors">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Kembali ke Katalog Destinasi
+                </button>
+
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <div class="lg:col-span-7 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-slate-200 space-y-6">
+                            <div class="relative h-64 sm:h-96 rounded-2xl overflow-hidden shadow-md">
+                                <img id="detailImg" src="" alt="" class="w-full h-full object-cover">
+                                <span id="detailBadge" class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-white/90 backdrop-blur-md text-slate-800 shadow"></span>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between gap-4">
+                                    <h1 id="detailTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900"></h1>
+                                    <div class="flex items-center bg-amber-50 px-3 py-1 rounded-xl border border-amber-200">
+                                        <i class="fa-solid fa-star text-amber-500 mr-1.5 text-sm"></i>
+                                        <span id="detailRating" class="font-bold text-amber-900 text-sm"></span>
+                                    </div>
+                                </div>
+                                <p id="detailLocation" class="text-slate-500 text-sm flex items-center mt-2">
+                                    <i class="fa-solid fa-location-dot text-red-500 mr-1.5"></i><span></span>
+                                </p>
+                            </div>
+                            <hr class="border-slate-100">
+                            <div class="space-y-3">
+                                <h3 class="font-bold text-slate-900">Deskripsi Wisata</h3>
+                                <p id="detailDesc" class="text-slate-600 text-sm leading-relaxed"></p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 p-6 sm:p-8 bg-slate-50/50 flex flex-col justify-between">
+                            <div class="space-y-6">
+                                <h2 class="text-lg font-bold text-slate-900 border-b border-slate-200 pb-3">Formulir Jumlah & Tanggal</h2>
+                                <div class="bg-primary-50 p-4 rounded-2xl border border-primary-100">
+                                    <span class="text-xs text-primary-600 font-semibold block uppercase">Harga Tiket per Orang</span>
+                                    <div class="flex items-baseline space-x-1 mt-1">
+                                        <span class="text-2xl font-extrabold text-primary-700" id="detailPrice"></span>
+                                        <span class="text-xs text-slate-500">/ orang</span>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Tanggal Kunjungan</label>
+                                    <input type="date" id="visitDate" onchange="calculateTotal()" class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm font-medium">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Jumlah Pengunjung</label>
+                                    <div class="flex items-center justify-between p-2 bg-white border border-slate-300 rounded-xl">
+                                        <button onclick="updateQuantity(-1)" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center"><i class="fa-solid fa-minus"></i></button>
+                                        <span id="quantityText" class="text-lg font-bold text-slate-800">1 Tiket</span>
+                                        <button onclick="updateQuantity(1)" class="w-10 h-10 rounded-lg bg-primary-600 hover:bg-primary-700 text-white font-bold flex items-center justify-center"><i class="fa-solid fa-plus"></i></button>
+                                    </div>
+                                </div>
+                                <div class="pt-4 border-t border-slate-200 space-y-2">
+                                    <div class="flex justify-between text-sm text-slate-600">
+                                        <span>Subtotal Tiket</span><span id="subtotalPrice" class="font-semibold text-slate-800">Rp 0</span>
+                                    </div>
+                                    <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                                        <span>Total Bayar</span><span id="totalPrice" class="text-primary-600">Rp 0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pt-6">
+                                <button onclick="proceedToCheckout()" class="w-full py-3.5 bg-gradient-to-r from-primary-600 to-teal-500 text-white font-bold rounded-xl shadow-lg hover:opacity-95 transition-all">
+                                    Lanjut Pembayaran <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 3: CHECKOUT -->
+            <section id="stepCheckout" class="hidden space-y-6">
+                <button onclick="navigateTo('detail')" class="inline-flex items-center text-sm font-semibold text-slate-600 hover:text-primary-600 transition-colors">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Kembali ke Detail Tiket
+                </button>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                            <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">1. Data Pemesan / Pengunjung</h2>
+                            <div class="space-y-4 pt-2">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Lengkap</label>
+                                    <input type="text" id="custName" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email Aktif</label>
+                                        <input type="email" id="custEmail" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nomor WhatsApp / HP</label>
+                                        <input type="tel" id="custPhone" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                            <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">2. Metode Pembayaran</h2>
+                            <div class="space-y-3 pt-2">
+                                <label class="flex items-center justify-between p-4 border border-slate-200 rounded-2xl cursor-pointer hover:border-primary-500 bg-slate-50/50">
+                                    <div class="flex items-center space-x-3">
+                                        <input type="radio" name="payMethod" value="QRIS" checked class="w-4 h-4 text-primary-600">
+                                        <div>
+                                            <span class="font-bold text-sm text-slate-800 block">QRIS (GoPay, OVO, DANA, ShopeePay, M-Banking)</span>
+                                            <span class="text-xs text-slate-500">Verifikasi admin setelah transfer</span>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-qrcode text-xl text-slate-600"></i>
+                                </label>
+                                <label class="flex items-center justify-between p-4 border border-slate-200 rounded-2xl cursor-pointer hover:border-primary-500 bg-slate-50/50">
+                                    <div class="flex items-center space-x-3">
+                                        <input type="radio" name="payMethod" value="Virtual Account Bank" class="w-4 h-4 text-primary-600">
+                                        <div>
+                                            <span class="font-bold text-sm text-slate-800 block">Virtual Account Bank</span>
+                                            <span class="text-xs text-slate-500">BCA, Mandiri, BNI, BRI</span>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-building-columns text-xl text-slate-600"></i>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6 sticky top-24">
+                            <h3 class="font-bold text-slate-900 border-b border-slate-100 pb-3">Rincian Pemesanan</h3>
+                            <div class="flex space-x-4">
+                                <img id="summaryImg" src="" alt="" class="w-20 h-20 rounded-xl object-cover border border-slate-200">
+                                <div>
+                                    <h4 id="summaryTitle" class="font-bold text-slate-900 text-sm"></h4>
+                                    <p id="summaryLoc" class="text-xs text-slate-500 mt-1"></p>
+                                    <span id="summaryCat" class="inline-block mt-2 px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[10px] font-semibold"></span>
+                                </div>
+                            </div>
+                            <div class="space-y-2 text-xs text-slate-600 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <div class="flex justify-between"><span>Tanggal Kunjungan:</span><span id="summaryDate" class="font-bold text-slate-800"></span></div>
+                                <div class="flex justify-between"><span>Jumlah Tiket:</span><span id="summaryQty" class="font-bold text-slate-800"></span></div>
+                            </div>
+                            <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-100">
+                                <span>Total Tagihan</span><span id="summaryGrandTotal" class="text-primary-600"></span>
+                            </div>
+                            <button onclick="processPayment()" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg transition-all">
+                                <i class="fa-solid fa-lock mr-1.5"></i> Bayar Sekarang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 3.5: PAYMENT GATEWAY -->
+            <section id="stepPaymentGateway" class="hidden space-y-6 max-w-xl mx-auto">
+                <button onclick="navigateTo('checkout')" class="inline-flex items-center text-sm font-semibold text-slate-600 hover:text-primary-600 transition-colors">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Ubah Metode Pembayaran
+                </button>
+
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+                    <div class="bg-slate-900 p-6 text-white flex justify-between items-center">
+                        <div>
+                            <span class="text-xs text-slate-400 uppercase font-semibold block">Menunggu Pembayaran</span>
+                            <h2 id="pgMethodTitle" class="text-lg font-bold text-teal-400 mt-0.5">QRIS</h2>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-slate-400 block">Total Tagihan</span>
+                            <span id="pgAmount" class="text-xl font-extrabold text-white">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 text-center space-y-6">
+                        <div id="pgQrisView" class="space-y-3">
+                            <p class="text-xs text-slate-500">Scan kode QRIS di bawah ini menggunakan GoPay, OVO, DANA, ShopeePay, atau Mobile Banking Anda:</p>
+                            <div class="w-60 h-auto mx-auto p-3 bg-white border-2 border-slate-200 rounded-2xl shadow-sm flex items-center justify-center overflow-hidden">
+                                <img src="qris.jpeg" alt="QRIS Libur.in" class="w-full h-auto rounded-xl object-contain">
+                            </div>
+                            <span class="inline-block px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded-full text-xs font-semibold">
+                                NMID: ID1026590517565 • A01
+                            </span>
+                        </div>
+
+                        <div id="pgVaView" class="hidden space-y-3">
+                            <p class="text-xs text-slate-500">Silakan transfer sesuai nominal tagihan ke Nomor Virtual Account di bawah ini:</p>
+                            <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-1">
+                                <span class="text-xs text-slate-400 font-semibold block">Nomor Virtual Account (BCA / Mandiri / BNI)</span>
+                                <div class="flex items-center justify-center space-x-2">
+                                    <span id="pgVaNumber" class="text-2xl font-mono font-extrabold text-slate-900 tracking-wider">880108123456789</span>
+                                    <button onclick="copyVaNumber()" class="px-2.5 py-1 bg-primary-100 text-primary-700 hover:bg-primary-200 rounded-lg text-xs font-bold">
+                                        <i class="fa-regular fa-copy"></i> Salin
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 space-y-3">
+                            <button onclick="confirmAndSubmitApproval()" id="btnConfirmPay" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Saya Sudah Bayar (Konfirmasi Pembayaran)</span>
+                            </button>
+                            <p class="text-[11px] text-slate-400">Setelah klik tombol di atas, pembayaran Anda akan diproses sesuai pengaturan verifikasi Admin.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 3.8: PENDING APPROVAL -->
+            <section id="stepPendingApproval" class="hidden space-y-6 max-w-xl mx-auto">
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-8 text-center space-y-5">
+                    <div class="w-20 h-20 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto text-3xl animate-pulse">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded-full text-xs font-bold uppercase">
+                            Menunggu Persetujuan Admin
+                        </span>
+                        <h2 class="text-2xl font-extrabold text-slate-900 pt-1">Konfirmasi Pembayaran Terkirim!</h2>
+                        <p class="text-sm text-slate-500 leading-relaxed">
+                            Terima kasih! Bukti konfirmasi pembayaran untuk kode booking <strong id="pendingBookingCode" class="font-mono text-primary-600"></strong> telah diterima sistem dan sedang menunggu verifikasi dari Admin.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs text-slate-600 space-y-1.5 text-left">
+                        <div class="flex justify-between"><span>Destinasi:</span><strong id="pendingDestName" class="text-slate-800"></strong></div>
+                        <div class="flex justify-between"><span>Total Tagihan:</span><strong id="pendingTotalAmount" class="text-emerald-600"></strong></div>
+                        <div class="flex justify-between"><span>Status Saat Ini:</span><strong class="text-amber-600">Menunggu Persetujuan Admin</strong></div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <button onclick="showMyTickets()" class="flex-1 py-3 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-xl shadow transition-all text-xs">
+                            <i class="fa-solid fa-ticket mr-1.5"></i> Cek Status di Tiket Saya
+                        </button>
+                        <button onclick="navigateTo('catalog')" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition-all text-xs">
+                            <i class="fa-solid fa-house mr-1.5"></i> Kembali ke Beranda
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 4: E-TICKET -->
+            <section id="stepSuccess" class="hidden space-y-6 max-w-3xl mx-auto">
+                <div id="ticketSuccessBanner" class="text-center space-y-2">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">E-Tiket Resmi Terbit!</h1>
+                    <p class="text-slate-500 text-sm">Pembayaran telah disetujui. Tunjukkan QR Code di bawah saat masuk lokasi wisata.</p>
+                </div>
+
+                <div id="printArea" class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+                    <div class="bg-gradient-to-r from-primary-600 to-teal-600 p-6 text-white flex justify-between items-center">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest font-semibold opacity-80">E-TICKET RESMI</span>
+                            <h2 class="text-xl font-bold">Libur.in Indonesia</h2>
+                        </div>
+                        <span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold uppercase tracking-wider">LUNAS / DITERIMA</span>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 items-center border-b border-slate-100 pb-6">
+                            <div class="flex flex-col items-center justify-center bg-slate-50 p-4 rounded-2xl border border-slate-200 text-center">
+                                <svg class="w-32 h-32" viewBox="0 0 100 100" fill="currentColor">
+                                    <path d="M0 0h35v35H0zM5 5v25h25V5zm5 5h15v15H10zM65 0h35v35H65zM70 5v25h25V5zm5 5h15v15H75zM0 65h35v35H0zM5 70v25h25V70zm5 5h15v15H10zM40 10h15v10H40zM40 30h10v10H40zM55 25h10v15H55zM40 60h15v10H40zM55 50h20v10H55zM40 80h10v15H40zM60 75h15v20H60zM80 65h15v15H80z"/>
+                                </svg>
+                                <span id="ticketBookingId" class="mt-2 text-xs font-mono font-bold text-slate-700 tracking-wider"></span>
+                                <span class="text-[10px] text-slate-400">Tunjukkan QR ini di Pintu Masuk</span>
+                            </div>
+
+                            <div class="sm:col-span-2 space-y-3">
+                                <div>
+                                    <span class="text-xs text-slate-400 font-semibold block">Destinasi Wisata</span>
+                                    <h3 id="ticketTitle" class="text-lg font-bold text-slate-900"></h3>
+                                    <p id="ticketLoc" class="text-xs text-slate-500"></p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 pt-2">
+                                    <div>
+                                        <span class="text-xs text-slate-400 font-semibold block">Tanggal Kunjungan</span>
+                                        <span id="ticketDate" class="text-sm font-bold text-slate-800"></span>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs text-slate-400 font-semibold block">Jumlah Tiket</span>
+                                        <span id="ticketQty" class="text-sm font-bold text-slate-800"></span>
+                                    </div>
+                                </div>
+                                <div class="pt-2 border-t border-slate-100">
+                                    <span class="text-xs text-slate-400 font-semibold block">Nama Pemesan</span>
+                                    <span id="ticketCustName" class="text-sm font-bold text-slate-800"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center text-xs text-slate-500 pt-2">
+                            <div><span>Metode Bayar: </span><span id="ticketPayMethod" class="font-bold text-slate-700"></span></div>
+                            <div><span>Total Pembayaran: </span><span id="ticketTotal" class="font-bold text-emerald-600 text-sm"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button onclick="window.print()" class="flex-1 py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow transition-all">
+                        <i class="fa-solid fa-print mr-1.5"></i> Cetak / Simpan PDF
+                    </button>
+                    <button onclick="navigateTo('catalog')" class="flex-1 py-3 bg-white hover:bg-slate-100 text-slate-700 font-bold border border-slate-300 rounded-xl transition-all">
+                        <i class="fa-solid fa-house mr-1.5"></i> Kembali ke Beranda
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500">
+                <p>&copy; 2026 Libur.in Indonesia. Seluruh hak cipta dilindungi.</p>
+                <p class="mt-1 sm:mt-0">Portal Pemesanan Tiket Destinasi Wisata Nusantara</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- MODAL TIKET SAYA -->
+    <div id="ticketsModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                <h3 class="font-bold text-slate-900"><i class="fa-solid fa-ticket text-primary-600 mr-2"></i> Riwayat & Status Tiket Saya</h3>
+                <button onclick="closeMyTickets()" class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 hover:bg-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="ticketsList" class="p-5 overflow-y-auto space-y-3 flex-grow"></div>
+        </div>
+    </div>
+
+    <!-- MODAL CUSTOMER SERVICE (LIVE CHAT DENGAN ADMIN) -->
+    <div id="customerServiceModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full h-[78vh] flex flex-col shadow-2xl overflow-hidden border border-slate-200">
+            <div class="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-900 text-white">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-400 flex items-center justify-center">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">Customer Service Libur.in</h3>
+                        <span class="text-[11px] text-emerald-400 flex items-center"><span class="w-2 h-2 rounded-full bg-emerald-400 mr-1.5"></span> Terhubung langsung ke Admin</span>
+                    </div>
+                </div>
+                <button onclick="closeCustomerServiceModal()" class="w-8 h-8 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="userChatMessages" class="flex-grow p-4 overflow-y-auto space-y-3 bg-slate-50"></div>
+
+            <form onsubmit="sendUserChatMessage(event)" class="p-3 border-t border-slate-200 bg-white flex gap-2">
+                <input type="text" id="userChatInput" required placeholder="Tulis pesan atau keluhan pesanan Anda..." class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-primary-500 focus:outline-none">
+                <button type="submit" class="px-4 py-2.5 bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold rounded-xl shadow transition-colors">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL TENTANG KAMI -->
+    <div id="aboutUsModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-slate-900 text-white">
+                <h3 class="font-bold text-sm flex items-center"><i class="fa-solid fa-circle-info text-teal-400 mr-2"></i> Tentang Kami - Libur.in</h3>
+                <button onclick="closeAboutUsModal()" class="w-8 h-8 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4">
+                <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
+                    <img src="kelompok.jpg?v=2" alt="Tim Pengembang Libur.in" onerror="this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80'" class="w-full h-56 object-cover">
+                    <div class="bg-slate-900 text-white px-4 py-2 text-center">
+                        <span class="text-xs font-bold text-teal-400">Tim Pengembang Libur.in Indonesia</span>
+                    </div>
+                </div>
+                <div class="space-y-2 text-sm text-slate-600 leading-relaxed">
+                    <h4 class="font-extrabold text-slate-900 text-base">Platform E-Ticketing Wisata Nusantara</h4>
+                    <p>
+                        <strong>Libur.in</strong> adalah platform sistem informasi pemesanan tiket destinasi wisata berbasis web yang dirancang untuk mempermudah wisatawan dalam menjelajahi dan memesan tiket masuk objek wisata alam, budaya, taman rekreasi, hingga bahari di Indonesia secara digital tanpa antre.
+                    </p>
+                    <p>
+                        Dilengkapi dengan sistem verifikasi pembayaran QRIS dan Virtual Account, penerbitan E-Ticket otomatis berbasis QR Code, keamanan autentikasi OTP email, serta layanan Customer Service terintegrasi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PROFIL & PENGATURAN AKUN USER -->
+    <div id="profileModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                <h3 class="font-bold text-slate-900"><i class="fa-solid fa-user-gear text-primary-600 mr-2"></i> Akun & Profil Saya</h3>
+                <button onclick="closeProfileModal()" class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 hover:bg-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div id="profileInfoView" class="p-6 space-y-5">
+                <div class="flex items-center space-x-4">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-primary-600 to-teal-400 text-white flex items-center justify-center text-2xl font-bold shadow-md">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div>
+                        <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-700 text-[10px] font-bold rounded-full uppercase">Member Aktif</span>
+                        <h4 id="dispProfileName" class="text-lg font-extrabold text-slate-900 mt-1">-</h4>
+                        <p id="dispProfileEmail" class="text-xs text-slate-500">-</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 space-y-3 text-sm">
+                    <div class="flex justify-between items-center border-b border-slate-200/60 pb-2.5">
+                        <span class="text-xs text-slate-500">Nama Lengkap</span><span id="dispDetailName" class="font-semibold text-slate-800">-</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-slate-200/60 pb-2.5">
+                        <span class="text-xs text-slate-500">Alamat Email</span><span id="dispDetailEmail" class="font-semibold text-slate-800">-</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-slate-200/60 pb-2.5">
+                        <span class="text-xs text-slate-500">Nomor Telepon</span><span id="dispDetailPhone" class="font-semibold text-slate-800">-</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-slate-500">Kata Sandi</span><span class="font-mono text-xs text-slate-600">••••••••</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-2">
+                    <button onclick="switchProfileTab('settings')" class="flex-1 py-3 bg-slate-900 hover:bg-primary-600 text-white text-xs font-bold rounded-xl transition-colors">
+                        <i class="fa-solid fa-pen-to-square mr-1"></i> Ubah Profil
+                    </button>
+                    <button onclick="handleLogout()" class="px-4 py-3 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold rounded-xl transition-colors">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i> Keluar
+                    </button>
+                </div>
+            </div>
+
+            <div id="profileSettingsView" class="hidden p-6 space-y-3.5 max-h-[82vh] overflow-y-auto">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Lengkap</label>
+                    <input type="text" id="editName" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nomor Telepon / WA</label>
+                    <input type="tel" id="editPhone" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                </div>
+
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <label class="block text-xs font-bold text-slate-700 uppercase">Alamat Email</label>
+                        <button type="button" id="btnSendNewEmailOtp" onclick="sendUserNewEmailOtp()" class="hidden px-2.5 py-1 bg-primary-600 hover:bg-primary-700 text-white text-[11px] font-bold rounded-lg transition-colors">
+                            Kirim OTP Email Baru
+                        </button>
+                    </div>
+                    <input type="email" id="editEmail" oninput="toggleUserNewEmailOtp()" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm">
+                    <div id="userNewEmailOtpWrapper" class="hidden space-y-1 pt-1">
+                        <input type="text" id="editEmailOtp" maxlength="6" placeholder="Masukkan 6 digit OTP dari email baru" class="w-full px-3.5 py-2 bg-white border border-primary-300 rounded-xl text-sm font-mono tracking-widest text-center">
+                        <p class="text-[10px] text-primary-600">*Kode OTP dikirim ke alamat email baru Anda.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <label class="block text-xs font-bold text-slate-700 uppercase">Ubah Kata Sandi <span class="text-[10px] font-normal text-slate-400">(Opsional)</span></label>
+                        <button type="button" id="btnSendProfileOtp" onclick="sendProfilePasswordOtp()" class="px-2.5 py-1 bg-slate-900 hover:bg-primary-600 text-white text-[11px] font-bold rounded-lg transition-colors">
+                            Kirim OTP Sandi
+                        </button>
+                    </div>
+                    <input type="password" id="editPassword" minlength="8" oninput="toggleProfileOtpField()" placeholder="Minimal 8 karakter (kosongkan jika tetap)" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm">
+                    <div id="profileOtpWrapper" class="hidden space-y-1 pt-1">
+                        <input type="text" id="editProfileOtp" maxlength="6" placeholder="Masukkan 6 digit kode OTP dari email" class="w-full px-3.5 py-2 bg-white border border-primary-300 rounded-xl text-sm font-mono tracking-widest text-center">
+                        <p class="text-[10px] text-primary-600">*Kode OTP wajib diisi untuk menyimpan kata sandi baru.</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 pt-2">
+                    <button onclick="switchProfileTab('info')" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl">Batal</button>
+                    <button onclick="saveProfileChanges()" class="flex-1 py-2.5 bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold rounded-xl shadow-md">Simpan Perubahan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = '/api';
+
+        let currentUser = null;
+        let destinations = [];
+        let currentSelectedDest = null;
+        let selectedQuantity = 1;
+        let selectedDate = '';
+        let myBookings = [];
+        let pendingOrderData = null;
+        let activeCsBookingCode = '';
+
+        const fallbackImages = {
+            1: "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=800&q=80",
+            2: "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=800&q=80",
+            3: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80",
+            4: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80"
+        };
+
+        window.onload = async function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('visitDate').min = today;
+            document.getElementById('visitDate').value = today;
+            selectedDate = today;
+
+            await loadDestinationsFromDB();
+
+            const savedUser = localStorage.getItem('liburin_user');
+            if (savedUser) {
+                const parsed = JSON.parse(savedUser);
+                if (parsed.role === 'user') {
+                    currentUser = parsed;
+                    await enterUserDashboard();
+                    return;
+                }
+            }
+            showLandingScreen();
+        }
+
+        function showLandingScreen() {
+            document.getElementById('landingScreen').classList.remove('hidden');
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            renderLandingCatalog(destinations);
+        }
+
+        function openAuthFromLanding(tab = 'login') {
+            document.getElementById('landingScreen').classList.add('hidden');
+            document.getElementById('authScreen').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            switchAuthTab(tab);
+        }
+
+        function backToLanding() { showLandingScreen(); }
+
+        function renderLandingCatalog(items) {
+            const grid = document.getElementById('landingDestinationGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            if (items.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-slate-400">Destinasi wisata tidak ditemukan.</div>`;
+                return;
+            }
+
+            items.forEach(dest => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group";
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="${dest.image}" alt="${dest.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-bold bg-white/90 backdrop-blur-md text-slate-800 shadow-sm">${dest.category}</span>
+                            <div class="absolute bottom-3 right-3 bg-slate-900/80 backdrop-blur-md text-amber-400 px-2.5 py-1 rounded-lg text-xs font-bold flex items-center">
+                                <i class="fa-solid fa-star mr-1 text-xs"></i> ${dest.rating}
+                            </div>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-bold text-slate-900 text-lg group-hover:text-primary-600 transition-colors">${dest.name}</h3>
+                            <p class="text-xs text-slate-500 flex items-center"><i class="fa-solid fa-location-dot text-red-500 mr-1.5"></i> ${dest.location}</p>
+                            <p class="text-slate-600 text-xs line-clamp-2 pt-1 leading-relaxed">${dest.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-slate-400 font-semibold block uppercase">Harga Tiket</span>
+                            <span class="text-base font-extrabold text-primary-600">${formatRupiah(dest.price)}</span>
+                        </div>
+                        <button onclick="openAuthFromLanding('login')" class="px-4 py-2 bg-slate-900 hover:bg-primary-600 text-white text-xs font-bold rounded-xl transition-colors shadow-sm">
+                            Pesan Tiket
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function setLandingCategory(cat) {
+            document.querySelectorAll('.lcat-btn').forEach(btn => {
+                btn.className = "lcat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all";
+            });
+            const activeBtn = document.getElementById(`lcat-${cat}`);
+            if (activeBtn) activeBtn.className = "lcat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-sm bg-primary-600 text-white";
+
+            if (cat === 'all') renderLandingCatalog(destinations);
+            else renderLandingCatalog(destinations.filter(d => d.category === cat));
+        }
+
+        function filterLandingDestinations() {
+            const query = document.getElementById('landingSearchInput').value.toLowerCase();
+            renderLandingCatalog(destinations.filter(d => 
+                d.name.toLowerCase().includes(query) || d.location.toLowerCase().includes(query) || d.category.toLowerCase().includes(query)
+            ));
+        }
+
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const regForm = document.getElementById('registerForm');
+            const forgotForm = document.getElementById('forgotForm');
+            const subtitle = document.getElementById('authSubtitle');
+
+            loginForm.classList.add('hidden');
+            regForm.classList.add('hidden');
+            forgotForm.classList.add('hidden');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                subtitle.innerText = 'Masuk ke Akun Wisatawan';
+            } else if (tab === 'register') {
+                regForm.classList.remove('hidden');
+                subtitle.innerText = 'Pendaftaran Akun Wisatawan Baru';
+            } else if (tab === 'forgot') {
+                forgotForm.classList.remove('hidden');
+                subtitle.innerText = 'Pemulihan Kata Sandi Akun';
+            }
+        }
+
+        async function sendUserOtp(purpose) {
+            const emailInputId = purpose === 'register' ? 'regEmail' : 'forgotUserEmail';
+            const btnId = purpose === 'register' ? 'btnSendRegOtp' : 'btnSendForgotOtp';
+            const email = document.getElementById(emailInputId).value.trim();
+
+            if (!email) return alert('Masukkan alamat email terlebih dahulu!');
+
+            const btn = document.getElementById(btnId);
+            btn.disabled = true;
+            btn.innerText = 'Mengirim...';
+
+            try {
+                const payload = purpose === 'register'
+                    ? { email, purpose: 'register' }
+                    : { email, role: 'user', purpose: 'reset' };
+
+                const res = await fetch(`${API_URL}/send-otp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+
+                if (!res.ok) alert(result.error || 'Gagal mengirim OTP.');
+                else alert('Kode OTP 6 digit telah dikirim ke email Anda!');
+            } catch (err) {
+                alert('Gagal terhubung ke server. Pastikan node server.js berjalan!');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Kirim OTP';
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+
+            if (password.length < 8) return alert('Kata sandi minimal 8 karakter!');
+
+            try {
+                const res = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const result = await res.json();
+                if (!res.ok) return alert(result.error || 'Login gagal!');
+                if (result.user.role === 'admin') return alert('Akun Administrator silakan masuk melalui halaman khusus Admin (admin.html)!');
+
+                currentUser = result.user;
+                localStorage.setItem('liburin_user', JSON.stringify(currentUser));
+                await enterUserDashboard();
+            } catch (err) {
+                alert('Gagal terhubung ke server. Pastikan node server.js berjalan!');
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const nama_lengkap = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const otp = document.getElementById('regOtp').value.trim();
+            const no_hp = document.getElementById('regPhone').value.trim();
+            const password = document.getElementById('regPassword').value.trim();
+
+            if (password.length < 8) return alert('Kata sandi baru minimal 8 karakter!');
+
+            try {
+                const res = await fetch(`${API_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nama_lengkap, email, no_hp, password, otp })
+                });
+                const result = await res.json();
+                if (!res.ok) return alert(result.error || 'Pendaftaran gagal!');
+
+                alert('Pendaftaran berhasil! Selamat datang di Libur.in.');
+                currentUser = result.user;
+                localStorage.setItem('liburin_user', JSON.stringify(currentUser));
+                await enterUserDashboard();
+            } catch (err) {
+                alert('Gagal terhubung ke server.');
+            }
+        }
+
+        async function handleUserResetPassword(e) {
+            e.preventDefault();
+            const email = document.getElementById('forgotUserEmail').value.trim();
+            const otp = document.getElementById('forgotUserOtp').value.trim();
+            const new_password = document.getElementById('forgotUserNewPassword').value.trim();
+
+            if (new_password.length < 8) return alert('Kata sandi baru minimal 8 karakter!');
+
+            try {
+                const res = await fetch(`${API_URL}/reset-password`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, otp, new_password })
+                });
+                const result = await res.json();
+                if (!res.ok) return alert(result.error || 'Reset kata sandi gagal!');
+
+                alert(result.message);
+                e.target.reset();
+                switchAuthTab('login');
+            } catch (err) {
+                alert('Gagal terhubung ke server.');
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('liburin_user');
+            currentUser = null;
+            closeProfileModal();
+            showLandingScreen();
+        }
+
+        async function enterUserDashboard() {
+            document.getElementById('landingScreen').classList.add('hidden');
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            updateProfileUI();
+            navigateTo('catalog');
+            renderCatalog(destinations);
+            await loadTicketsFromDB();
+            await checkUserChatUnread();
+        }
+
+        function updateProfileUI() {
+            if (!currentUser) return;
+            document.getElementById('navUserName').innerText = currentUser.nama_lengkap.split(' ')[0];
+            document.getElementById('dispProfileName').innerText = currentUser.nama_lengkap;
+            document.getElementById('dispProfileEmail').innerText = currentUser.email;
+            document.getElementById('dispDetailName').innerText = currentUser.nama_lengkap;
+            document.getElementById('dispDetailEmail').innerText = currentUser.email;
+            document.getElementById('dispDetailPhone').innerText = currentUser.no_hp || '-';
+
+            document.getElementById('custName').value = currentUser.nama_lengkap;
+            document.getElementById('custEmail').value = currentUser.email;
+            document.getElementById('custPhone').value = currentUser.no_hp || '';
+        }
+
+        function openProfileModal() {
+            switchProfileTab('info');
+            document.getElementById('profileModal').classList.remove('hidden');
+        }
+        function closeProfileModal() { document.getElementById('profileModal').classList.add('hidden'); }
+
+        function switchProfileTab(tab) {
+            const infoView = document.getElementById('profileInfoView');
+            const settingsView = document.getElementById('profileSettingsView');
+
+            if (tab === 'info') {
+                infoView.classList.remove('hidden');
+                settingsView.classList.add('hidden');
+            } else {
+                infoView.classList.add('hidden');
+                settingsView.classList.remove('hidden');
+
+                document.getElementById('editName').value = currentUser.nama_lengkap;
+                document.getElementById('editEmail').value = currentUser.email;
+                document.getElementById('editPhone').value = currentUser.no_hp || '';
+                document.getElementById('editPassword').value = '';
+                document.getElementById('editEmailOtp').value = '';
+                document.getElementById('editProfileOtp').value = '';
+
+                document.getElementById('btnSendNewEmailOtp').classList.add('hidden');
+                document.getElementById('userNewEmailOtpWrapper').classList.add('hidden');
+                document.getElementById('profileOtpWrapper').classList.add('hidden');
+            }
+        }
+
+        function toggleUserNewEmailOtp() {
+            const newEmail = document.getElementById('editEmail').value.trim();
+            const btn = document.getElementById('btnSendNewEmailOtp');
+            const wrap = document.getElementById('userNewEmailOtpWrapper');
+            if (newEmail && newEmail !== currentUser.email) {
+                btn.classList.remove('hidden');
+                wrap.classList.remove('hidden');
+            } else {
+                btn.classList.add('hidden');
+                wrap.classList.add('hidden');
+            }
+        }
+
+        function toggleProfileOtpField() {
+            const newPass = document.getElementById('editPassword').value.trim();
+            const otpWrapper = document.getElementById('profileOtpWrapper');
+            if (newPass.length > 0) otpWrapper.classList.remove('hidden');
+            else otpWrapper.classList.add('hidden');
+        }
+
+        async function sendUserNewEmailOtp() {
+            const newEmail = document.getElementById('editEmail').value.trim();
+            if (!newEmail || newEmail === currentUser.email) return alert('Masukkan alamat email baru terlebih dahulu!');
+
+            const btn = document.getElementById('btnSendNewEmailOtp');
+            btn.disabled = true;
+            btn.innerText = 'Mengirim...';
+            try {
+                const res = await fetch(`${API_URL}/send-otp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: newEmail, purpose: 'change_email' })
+                });
+                const result = await res.json();
+                if (!res.ok) alert(result.error || 'Gagal mengirim OTP.');
+                else alert('Kode OTP verifikasi telah dikirim ke email baru: ' + newEmail);
+            } catch (err) {
+                alert('Gagal terhubung ke server.');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Kirim OTP Email Baru';
+            }
+        }
+
+        async function sendProfilePasswordOtp() {
+            const btn = document.getElementById('btnSendProfileOtp');
+            btn.disabled = true;
+            btn.innerText = 'Mengirim...';
+
+            try {
+                const res = await fetch(`${API_URL}/send-otp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: currentUser.email, role: 'user', purpose: 'change_password' })
+                });
+                const result = await res.json();
+                if (!res.ok) alert(result.error || 'Gagal mengirim OTP.');
+                else {
+                    document.getElementById('profileOtpWrapper').classList.remove('hidden');
+                    alert('Kode OTP 6 digit telah dikirim ke email ' + currentUser.email + '!');
+                }
+            } catch (err) {
+                alert('Gagal terhubung ke server.');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Kirim OTP Sandi';
+            }
+        }
+
+        async function saveProfileChanges() {
+            const nama_lengkap = document.getElementById('editName').value.trim();
+            const email = document.getElementById('editEmail').value.trim();
+            const no_hp = document.getElementById('editPhone').value.trim();
+            const password = document.getElementById('editPassword').value.trim();
+            const otp_email = document.getElementById('editEmailOtp').value.trim();
+            const otp_password = document.getElementById('editProfileOtp').value.trim();
+
+            if (!nama_lengkap || !email) return alert('Nama dan Email tidak boleh kosong.');
+            if (email !== currentUser.email && !otp_email) {
+                return alert('Masukkan 6 digit kode OTP dari email baru Anda!');
+            }
+            if (password && password.length < 8) {
+                return alert('Kata sandi baru minimal harus 8 karakter!');
+            }
+            if (password && !otp_password) {
+                return alert('Masukkan 6 digit kode OTP dari email untuk mengubah kata sandi!');
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/user/${currentUser.id_user}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nama_lengkap, email, no_hp, password, otp_email, otp_password })
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error);
+
+                currentUser = result.data;
+                localStorage.setItem('liburin_user', JSON.stringify(currentUser));
+                updateProfileUI();
+                alert('Data profil berhasil diperbarui!');
+                switchProfileTab('info');
+            } catch (error) {
+                alert('Gagal memperbarui profil: ' + error.message);
+            }
+        }
+
+        async function checkUserChatUnread() {
+            if (!currentUser) return;
+            try {
+                const res = await fetch(`${API_URL}/chat/${currentUser.id_user}`);
+                if (!res.ok) return;
+                const messages = await res.json();
+                const hasUnread = messages.some(m => m.pengirim === 'admin' && !m.dibaca_user);
+                const badge = document.getElementById('userChatUnreadBadge');
+                if (hasUnread) badge.classList.remove('hidden');
+                else badge.classList.add('hidden');
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function openCustomerServiceModal(bookingCode = '') {
+            activeCsBookingCode = bookingCode;
+            closeMyTickets();
+            document.getElementById('customerServiceModal').classList.remove('hidden');
+            if (bookingCode) {
+                document.getElementById('userChatInput').value = `Halo Admin, saya ingin menanyakan pesanan kode ${bookingCode}: `;
+            }
+            await loadUserChatMessages();
+        }
+
+        function closeCustomerServiceModal() {
+            document.getElementById('customerServiceModal').classList.add('hidden');
+            activeCsBookingCode = '';
+        }
+
+        async function loadUserChatMessages() {
+            if (!currentUser) return;
+            try {
+                const res = await fetch(`${API_URL}/chat/${currentUser.id_user}?reader=user`);
+                const messages = await res.json();
+                const box = document.getElementById('userChatMessages');
+                box.innerHTML = '';
+
+                if (messages.length === 0) {
+                    box.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">Halo! Silakan sampaikan pertanyaan atau kendala pemesanan tiket Anda kepada Admin Libur.in.</div>`;
+                } else {
+                    messages.forEach(m => {
+                        const isUser = m.pengirim === 'user';
+                        const timeStr = new Date(m.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                        const bookingTag = m.kode_booking ? `<span class="text-[10px] font-mono font-bold block mb-1 opacity-80">[${m.kode_booking}]</span>` : '';
+                        box.innerHTML += `
+                            <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+                                <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs shadow-sm ${isUser ? 'bg-primary-600 text-white rounded-br-sm' : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm'}">
+                                    ${!isUser ? '<span class="text-[10px] font-bold text-emerald-600 block mb-0.5">Admin Libur.in</span>' : ''}
+                                    ${bookingTag}
+                                    <p class="leading-relaxed">${m.isi_pesan}</p>
+                                    <span class="text-[9px] block text-right mt-1 ${isUser ? 'text-blue-100' : 'text-slate-400'}">${timeStr}</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+                box.scrollTop = box.scrollHeight;
+                document.getElementById('userChatUnreadBadge').classList.add('hidden');
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function sendUserChatMessage(e) {
+            e.preventDefault();
+            const inputEl = document.getElementById('userChatInput');
+            const isi_pesan = inputEl.value.trim();
+            if (!isi_pesan) return;
+
+            try {
+                const res = await fetch(`${API_URL}/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id_user: currentUser.id_user,
+                        pengirim: 'user',
+                        kode_booking: activeCsBookingCode || null,
+                        isi_pesan
+                    })
+                });
+                if (res.ok) {
+                    inputEl.value = '';
+                    activeCsBookingCode = '';
+                    await loadUserChatMessages();
+                }
+            } catch (err) {
+                alert('Gagal mengirim pesan ke Admin.');
+            }
+        }
+
+        function openAboutUsModal() { document.getElementById('aboutUsModal').classList.remove('hidden'); }
+        function closeAboutUsModal() { document.getElementById('aboutUsModal').classList.add('hidden'); }
+
+        async function loadDestinationsFromDB() {
+            try {
+                const response = await fetch(`${API_URL}/destinasi`);
+                const data = await response.json();
+                destinations = data.map(item => ({
+                    id: item.id_destinasi,
+                    name: item.nama_wisata,
+                    category: item.kategori,
+                    location: item.lokasi,
+                    price: item.harga_tiket,
+                    rating: 4.8,
+                    image: item.gambar_url || fallbackImages[item.id_destinasi] || "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=800&q=80",
+                    desc: item.deskripsi
+                }));
+                renderCatalog(destinations);
+                renderLandingCatalog(destinations);
+            } catch (error) {
+                console.error("Gagal memuat destinasi:", error);
+            }
+        }
+
+        async function loadTicketsFromDB() {
+            try {
+                const res = await fetch(`${API_URL}/transaksi?userId=${currentUser.id_user}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    myBookings = data.map(t => ({
+                        bookingId: t.kode_booking,
+                        destName: t.nama_wisata,
+                        location: t.lokasi,
+                        date: t.tanggal_kunjungan.split('T')[0],
+                        qty: t.jumlah_tiket,
+                        custName: t.nama_lengkap || currentUser.nama_lengkap,
+                        payMethod: t.metode_pembayaran,
+                        total: t.total_bayar,
+                        status: t.status_pembayaran || 'Diterima'
+                    }));
+                    updateTicketBadge();
+                }
+            } catch (err) {
+                console.error("Gagal memuat tiket:", err);
+            }
+        }
+
+        function navigateTo(stepId) {
+            document.getElementById('stepCatalog').classList.add('hidden');
+            document.getElementById('stepDetail').classList.add('hidden');
+            document.getElementById('stepCheckout').classList.add('hidden');
+            document.getElementById('stepPaymentGateway').classList.add('hidden');
+            document.getElementById('stepPendingApproval').classList.add('hidden');
+            document.getElementById('stepSuccess').classList.add('hidden');
+
+            if (stepId === 'catalog') document.getElementById('stepCatalog').classList.remove('hidden');
+            else if (stepId === 'detail') document.getElementById('stepDetail').classList.remove('hidden');
+            else if (stepId === 'checkout') document.getElementById('stepCheckout').classList.remove('hidden');
+            else if (stepId === 'payment') document.getElementById('stepPaymentGateway').classList.remove('hidden');
+            else if (stepId === 'pending') document.getElementById('stepPendingApproval').classList.remove('hidden');
+            else if (stepId === 'success') document.getElementById('stepSuccess').classList.remove('hidden');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(number);
+        }
+
+        function renderCatalog(items) {
+            const grid = document.getElementById('destinationGrid');
+            document.getElementById('itemCount').innerText = `Menampilkan ${items.length} destinasi`;
+            grid.innerHTML = '';
+
+            if (items.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-slate-400">Destinasi wisata tidak ditemukan.</div>`;
+                return;
+            }
+
+            items.forEach(dest => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group";
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="${dest.image}" alt="${dest.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-bold bg-white/90 backdrop-blur-md text-slate-800 shadow-sm">${dest.category}</span>
+                            <div class="absolute bottom-3 right-3 bg-slate-900/80 backdrop-blur-md text-amber-400 px-2.5 py-1 rounded-lg text-xs font-bold flex items-center">
+                                <i class="fa-solid fa-star mr-1 text-xs"></i> ${dest.rating}
+                            </div>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-bold text-slate-900 text-lg group-hover:text-primary-600 transition-colors">${dest.name}</h3>
+                            <p class="text-xs text-slate-500 flex items-center"><i class="fa-solid fa-location-dot text-red-500 mr-1.5"></i> ${dest.location}</p>
+                            <p class="text-slate-600 text-xs line-clamp-2 pt-1 leading-relaxed">${dest.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-slate-400 font-semibold block uppercase">Mulai Dari</span>
+                            <span class="text-base font-extrabold text-primary-600">${formatRupiah(dest.price)}</span>
+                        </div>
+                        <button onclick="openDetail(${dest.id})" class="px-4 py-2 bg-slate-900 hover:bg-primary-600 text-white text-xs font-bold rounded-xl transition-colors shadow-sm">
+                            Pesan Tiket
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function setCategory(cat) {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.className = "cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition-all";
+            });
+            const activeBtn = document.getElementById(`cat-${cat}`);
+            if (activeBtn) activeBtn.className = "cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm bg-primary-600 text-white";
+
+            if (cat === 'all') {
+                document.getElementById('catalogTitle').innerText = "Semua Destinasi Wisata";
+                renderCatalog(destinations);
+            } else {
+                document.getElementById('catalogTitle').innerText = `Wisata kategori ${cat}`;
+                renderCatalog(destinations.filter(d => d.category === cat));
+            }
+        }
+
+        function filterDestinations() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            renderCatalog(destinations.filter(d => 
+                d.name.toLowerCase().includes(query) || d.location.toLowerCase().includes(query) || d.category.toLowerCase().includes(query)
+            ));
+        }
+
+        function openDetail(destId) {
+            currentSelectedDest = destinations.find(d => d.id === destId);
+            if (!currentSelectedDest) return;
+
+            document.getElementById('detailImg').src = currentSelectedDest.image;
+            document.getElementById('detailTitle').innerText = currentSelectedDest.name;
+            document.getElementById('detailBadge').innerText = currentSelectedDest.category;
+            document.getElementById('detailRating').innerText = currentSelectedDest.rating;
+            document.getElementById('detailLocation').querySelector('span').innerText = currentSelectedDest.location;
+            document.getElementById('detailDesc').innerText = currentSelectedDest.desc;
+            document.getElementById('detailPrice').innerText = formatRupiah(currentSelectedDest.price);
+
+            selectedQuantity = 1;
+            document.getElementById('quantityText').innerText = `1 Tiket`;
+            calculateTotal();
+            navigateTo('detail');
+        }
+
+        function updateQuantity(change) {
+            selectedQuantity = Math.max(1, selectedQuantity + change);
+            document.getElementById('quantityText').innerText = `${selectedQuantity} Tiket`;
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            if (!currentSelectedDest) return;
+            selectedDate = document.getElementById('visitDate').value;
+            const subtotal = currentSelectedDest.price * selectedQuantity;
+            document.getElementById('subtotalPrice').innerText = formatRupiah(subtotal);
+            document.getElementById('totalPrice').innerText = formatRupiah(subtotal);
+        }
+
+        function proceedToCheckout() {
+            if (!selectedDate) return alert('Pilih tanggal kunjungan terlebih dahulu!');
+
+            document.getElementById('summaryImg').src = currentSelectedDest.image;
+            document.getElementById('summaryTitle').innerText = currentSelectedDest.name;
+            document.getElementById('summaryLoc').innerText = currentSelectedDest.location;
+            document.getElementById('summaryCat').innerText = currentSelectedDest.category;
+            document.getElementById('summaryDate').innerText = selectedDate;
+            document.getElementById('summaryQty').innerText = `${selectedQuantity} Orang`;
+            document.getElementById('summaryGrandTotal').innerText = formatRupiah(currentSelectedDest.price * selectedQuantity);
+            navigateTo('checkout');
+        }
+
+        function processPayment() {
+            const name = document.getElementById('custName').value.trim();
+            const email = document.getElementById('custEmail').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            if (!name || !email || !phone) return alert('Mohon lengkapi seluruh Data Pemesan.');
+
+            const payMethod = document.querySelector('input[name="payMethod"]:checked').value;
+            const totalAmount = currentSelectedDest.price * selectedQuantity;
+
+            pendingOrderData = {
+                bookingId: 'LBR-' + Math.floor(100000 + Math.random() * 900000),
+                name,
+                email,
+                phone,
+                payMethod,
+                totalAmount
+            };
+
+            document.getElementById('pgMethodTitle').innerText = payMethod;
+            document.getElementById('pgAmount').innerText = formatRupiah(totalAmount);
+
+            if (payMethod === 'QRIS') {
+                document.getElementById('pgQrisView').classList.remove('hidden');
+                document.getElementById('pgVaView').classList.add('hidden');
+            } else {
+                document.getElementById('pgQrisView').classList.add('hidden');
+                document.getElementById('pgVaView').classList.remove('hidden');
+                document.getElementById('pgVaNumber').innerText = '8801' + phone.replace(/\D/g, '');
+            }
+
+            navigateTo('payment');
+        }
+
+        function copyVaNumber() {
+            const va = document.getElementById('pgVaNumber').innerText;
+            navigator.clipboard.writeText(va);
+            alert('Nomor Virtual Account ' + va + ' berhasil disalin!');
+        }
+
+        async function confirmAndSubmitApproval() {
+            if (!pendingOrderData) return;
+
+            const btn = document.getElementById('btnConfirmPay');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Memproses Pembayaran...';
+
+            try {
+                const response = await fetch(`${API_URL}/transaksi`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        kode_booking: pendingOrderData.bookingId,
+                        id_user: currentUser.id_user,
+                        id_destinasi: currentSelectedDest.id,
+                        tanggal_kunjungan: selectedDate,
+                        jumlah_tiket: selectedQuantity,
+                        total_bayar: pendingOrderData.totalAmount,
+                        metode_pembayaran: pendingOrderData.payMethod
+                    })
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error);
+
+                await loadTicketsFromDB();
+
+                if (result.status_pembayaran === 'Diterima') {
+                    document.getElementById('ticketSuccessBanner').classList.remove('hidden');
+                    renderETicketDetail({
+                        bookingId: pendingOrderData.bookingId,
+                        destName: currentSelectedDest.name,
+                        location: currentSelectedDest.location,
+                        date: selectedDate,
+                        qty: selectedQuantity,
+                        custName: pendingOrderData.name,
+                        payMethod: pendingOrderData.payMethod,
+                        total: pendingOrderData.totalAmount
+                    });
+                    navigateTo('success');
+                } else {
+                    document.getElementById('pendingBookingCode').innerText = pendingOrderData.bookingId;
+                    document.getElementById('pendingDestName').innerText = currentSelectedDest.name;
+                    document.getElementById('pendingTotalAmount').innerText = formatRupiah(pendingOrderData.totalAmount);
+                    navigateTo('pending');
+                }
+            } catch (error) {
+                alert('Gagal memproses pembayaran: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>Saya Sudah Bayar (Konfirmasi Pembayaran)</span>';
+            }
+        }
+
+        function renderETicketDetail(booking) {
+            document.getElementById('ticketBookingId').innerText = booking.bookingId;
+            document.getElementById('ticketTitle').innerText = booking.destName;
+            document.getElementById('ticketLoc').innerText = booking.location || 'Indonesia';
+            document.getElementById('ticketDate').innerText = booking.date;
+            document.getElementById('ticketQty').innerText = `${booking.qty} Orang / Tiket`;
+            document.getElementById('ticketCustName').innerText = booking.custName;
+            document.getElementById('ticketPayMethod').innerText = booking.payMethod;
+            document.getElementById('ticketTotal').innerText = formatRupiah(booking.total);
+        }
+
+        function openTicketDetailFromHistory(index) {
+            const selectedTicket = myBookings[index];
+            if (!selectedTicket) return;
+
+            if (selectedTicket.status === 'Menunggu Persetujuan') {
+                alert('Pembayaran Anda masih menunggu persetujuan Admin. E-Ticket akan otomatis muncul setelah disetujui.');
+                return;
+            }
+            if (selectedTicket.status === 'Ditolak') {
+                alert('Mohon maaf, pembayaran untuk pesanan ini ditolak oleh Admin.');
+                return;
+            }
+
+            closeMyTickets();
+            document.getElementById('ticketSuccessBanner').classList.remove('hidden');
+            renderETicketDetail(selectedTicket);
+            navigateTo('success');
+        }
+
+        function updateTicketBadge() {
+            const badge = document.getElementById('ticketBadge');
+            const approvedCount = myBookings.filter(b => b.status === 'Diterima').length;
+            if (approvedCount > 0) {
+                badge.innerText = approvedCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        async function showMyTickets() {
+            await loadTicketsFromDB();
+            const modal = document.getElementById('ticketsModal');
+            const list = document.getElementById('ticketsList');
+            list.innerHTML = '';
+
+            if (myBookings.length === 0) {
+                list.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">Belum ada riwayat pemesanan tiket.</div>`;
+            } else {
+                myBookings.forEach((b, index) => {
+                    const item = document.createElement('div');
+                    let badgeHtml = '';
+                    let cardStyle = '';
+                    let actionArea = '';
+
+                    const chatAdminBtn = `
+                        <button onclick="event.stopPropagation(); openCustomerServiceModal('${b.bookingId}')" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg text-[11px] font-bold transition-colors">
+                            <i class="fa-solid fa-headset mr-1"></i> Hubungi Admin
+                        </button>
+                    `;
+
+                    if (b.status === 'Diterima') {
+                        badgeHtml = `<span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 font-bold text-[10px] rounded-full">LUNAS • E-TICKET AKTIF</span>`;
+                        cardStyle = "p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5";
+                        actionArea = `
+                            <div class="flex items-center gap-2">
+                                ${chatAdminBtn}
+                                <button onclick="openTicketDetailFromHistory(${index})" class="px-3 py-1 bg-primary-600 hover:bg-primary-700 text-white rounded-lg text-[11px] font-bold transition-colors">
+                                    Lihat E-Ticket <i class="fa-solid fa-chevron-right ml-1 text-[9px]"></i>
+                                </button>
+                            </div>
+                        `;
+                    } else if (b.status === 'Menunggu Persetujuan') {
+                        badgeHtml = `<span class="px-2 py-0.5 bg-amber-100 text-amber-700 font-bold text-[10px] rounded-full">MENUNGGU ADMIN</span>`;
+                        cardStyle = "p-4 bg-amber-50/40 rounded-2xl border border-amber-200 space-y-2.5";
+                        actionArea = `
+                            <div class="flex items-center gap-2">
+                                ${chatAdminBtn}
+                                <span class="text-amber-600 font-semibold italic text-[11px]">Menunggu verifikasi...</span>
+                            </div>
+                        `;
+                    } else {
+                        badgeHtml = `<span class="px-2 py-0.5 bg-red-100 text-red-700 font-bold text-[10px] rounded-full">DITOLAK</span>`;
+                        cardStyle = "p-4 bg-red-50/40 rounded-2xl border border-red-200 space-y-2.5";
+                        actionArea = `
+                            <div class="flex items-center gap-2">
+                                ${chatAdminBtn}
+                                <span class="text-red-600 font-semibold text-[11px]">Ditolak</span>
+                            </div>
+                        `;
+                    }
+
+                    item.className = cardStyle;
+                    item.innerHTML = `
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-[10px] font-mono text-primary-600 font-bold">${b.bookingId}</span>
+                                <h4 class="font-bold text-slate-900 text-sm">${b.destName}</h4>
+                            </div>
+                            ${badgeHtml}
+                        </div>
+                        <div class="flex flex-wrap justify-between items-center gap-2 text-xs text-slate-500 pt-1 border-t border-slate-200/60">
+                            <span>Tgl: <strong>${b.date}</strong> • ${formatRupiah(b.total)}</span>
+                            ${actionArea}
+                        </div>
+                    `;
+                    list.appendChild(item);
+                });
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeMyTickets() { document.getElementById('ticketsModal').classList.add('hidden'); }
+    </script>
+</body>
+</html>
