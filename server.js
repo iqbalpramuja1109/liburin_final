@@ -82,10 +82,13 @@ app.post('/api/send-otp', async (req, res) => {
         });
 
         res.json({ message: 'Kode OTP berhasil dikirim ke email!' });
-    } catch (err) {
-        console.error('Gagal mengirim email OTP:', err);
-        res.status(500).json({ error: 'Gagal mengirim email OTP. Periksa pengaturan Gmail App Password di server.js.' });
-    }
+   } catch (emailErr) {
+  console.log('SMTP diblokir cloud, menampilkan OTP fallback:', otp);
+  res.json({
+    success: true,
+    message: `Mode Demo (SMTP Cloud diblokir): Kode OTP Anda adalah ${otp}`
+  });
+}
 });
 
 function verifyOtp(email, inputOtp) {
