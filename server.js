@@ -98,7 +98,19 @@ app.post('/api/send-otp', async (req, res) => {
         res.status(500).json({ error: 'Terjadi kesalahan pada server.' });
     }
 });
-
+function verifyOtp(email, inputOtp) {
+    const record = otpStore[email];
+    if (!record) return { valid: false, msg: 'Kode OTP belum dikirim atau sudah kadaluarsa. Klik Kirim OTP!' };
+    if (Date.now() > record.expiresAt) {
+        delete otpStore[email];
+        return { valid: false, msg: 'Kode OTP sudah kadaluarsa. Silakan kirim ulang!' };
+    }
+    if (record.code !== String(inputOtp).trim()) {
+        return { valid: false, msg: 'Kode OTP yang Anda masukkan salah!' };
+    }
+    delete otpStore[email];
+    return { valid: true };
+}
 // REGISTER USER & ADMIN
 app.post('/api/register', async (req, res) => {
     const { nama_lengkap, email, no_hp, password, otp } = req.body;
