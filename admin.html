@@ -707,7 +707,7 @@
                 });
                 const result = await res.json();
                 if (!res.ok) alert(result.error || 'Gagal mengirim OTP.');
-                else alert('Kode OTP telah dikirim ke email baru: ' + newEmail);
+                alert(result.message);
             } finally {
                 btn.disabled = false; btn.innerText = 'Kirim OTP Email Baru';
             }
@@ -726,7 +726,7 @@
                 if (!res.ok) alert(result.error || 'Gagal mengirim OTP.');
                 else {
                     document.getElementById('adminProfileOtpWrapper').classList.remove('hidden');
-                    alert('Kode OTP telah dikirim ke email ' + currentAdmin.email);
+                    alert(result.message);
                 }
             } finally {
                 btn.disabled = false; btn.innerText = 'Kirim OTP Sandi';
@@ -864,7 +864,7 @@
                 });
                 const result = await res.json();
                 if (!res.ok) alert(result.error || 'Gagal mengirim OTP.');
-                else alert('Kode OTP 6 digit telah dikirim ke email Anda!');
+                alert(result.message);
             } catch (err) {
                 alert('Gagal terhubung ke server. Pastikan node server.js berjalan!');
             } finally {
